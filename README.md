@@ -21,6 +21,9 @@ Fonts: Cinzel (capitals), Cormorant Garamond (headings), EB Garamond (text), Pin
 ## Motion (kept deliberately subtle)
 - The hero logo paints itself: the father's brush paints the left of the ring, the son's follows up the right, both
   brushes come to stand in the middle, then the two strokes beneath them are painted in — long, then short.
+  A moment later the seal becomes a clock showing the visitor's own time: the strokes fade, gold hour marks
+  appear, the father's brush becomes the minute hand and the son's the hour hand, and a gold dot runs round the
+  ring for the seconds.
   It replays whenever the logo comes back into view and when you return to the tab.
 - The lettered ring turns slowly; a soft light passes over the seal now and then; on computers a faint gold glow
   follows the mouse. All of it switches off for "reduce motion" users.

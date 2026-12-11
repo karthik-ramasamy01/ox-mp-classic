@@ -274,7 +274,8 @@ const FAQS = [
 
 
 /* ── Hero seal: the father's and son's brushes paint the ring, stand in the middle, and the two strokes
-   beneath them are painted in — long, then short ──
+   beneath them are painted in — long, then short. Then the seal becomes a clock showing the visitor's time:
+   the father's brush is the minute hand, the son's the hour hand, a gold dot runs round for the seconds ──
    Plays when the page opens, again whenever the logo comes back into view, and on hover. */
 (() => {
   const seal = $(".seal"), svg = $(".seal__emblem");
@@ -283,8 +284,8 @@ const FAQS = [
   const brushes = [
     // father: bolder stroke up the left (bottom → top, clockwise); the son starts once his father has
     // moved off, so the two brushes never cross, and paints up the right
-    { g: $(".seal-brush--f", svg), reveal: $(".seal-reveal--f", svg), a0: 188, a1: 352, dir: 1, end: [272, 194], t0: 0.35, paint: 1.8, lift: 0.95 },
-    { g: $(".seal-brush--s", svg), reveal: $(".seal-reveal--s", svg), a0: 172, a1: 8, dir: -1, end: [328, 232], t0: 1.05, paint: 1.6, lift: 0.95 },
+    { g: $(".seal-brush--f", svg), reveal: $(".seal-reveal--f", svg), a0: 188, a1: 352, dir: 1, end: [272, 194], t0: 0.35, paint: 1.8, lift: 0.95, L: 190, hand: "minute", handScale: 0.8 },
+    { g: $(".seal-brush--s", svg), reveal: $(".seal-reveal--s", svg), a0: 172, a1: 8, dir: -1, end: [328, 232], t0: 1.05, paint: 1.6, lift: 0.95, L: 152, hand: "hour", handScale: 0.66 },
   ];
   const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const clamp01 = (t) => Math.min(1, Math.max(0, t));
@@ -305,9 +306,20 @@ const FAQS = [
     { reveal: $(".seal-reveal--l1", svg), t0: 3.75, dur: 0.6 },   // the father's long stroke
     { reveal: $(".seal-reveal--l2", svg), t0: 4.15, dur: 0.45 },  // then the son's short one
   ];
-  let playing = false, start = 0;
+  // after painting, the logo becomes a clock: the father's brush is the minute hand, the son's the hour hand
+  const lineEls = $$(".seal-line", svg), clockFace = $(".seal-clock", svg), hubDot = $(".seal-hubdot", svg), secDot = $(".seal-sec", svg);
+  const CLOCK_AT = 5.8, CLOCK_MORPH = 1.3;
+  function clockPose(b, d) {
+    const sec = d.getSeconds() + d.getMilliseconds() / 1000, min = d.getMinutes() + sec / 60;
+    const deg = b.hand === "minute" ? min * 6 : ((d.getHours() % 12) + min / 60) * 30;
+    const a = (deg * Math.PI) / 180, r = b.L * b.handScale;
+    return { x: C + r * Math.sin(a), y: C - r * Math.cos(a), rot: deg, s: b.handScale };
+  }
+  let playing = false, start = 0, onScreen = true;
   function reset() {
     lines.forEach((l) => { l.reveal.style.strokeDasharray = "1"; l.reveal.style.strokeDashoffset = "1"; });
+    lineEls.forEach((el) => { el.style.opacity = ""; });
+    clockFace.setAttribute("opacity", "0"); hubDot.setAttribute("opacity", "0");
     brushes.forEach((b) => {
       b.reveal.style.strokeDasharray = "1";
       b.reveal.style.strokeDashoffset = "1";
@@ -315,7 +327,9 @@ const FAQS = [
       place(b.g, paintingPose(b, 0));
     });
   }
-  function frame(now) {
+  let token = 0;   // each replay gets a new token; an older loop sees the change and stops
+  function frame(now, tok = token) {
+    if (tok !== token) return;
     const t = (now - start) / 1000;
     let done = true;
     for (const b of brushes) {
@@ -338,12 +352,29 @@ const FAQS = [
       l.reveal.style.strokeDashoffset = String(1 - k);
       if (k < 1) done = false;
     }
-    if (done) { playing = false; return; }
-    requestAnimationFrame(frame);
+    if (done) {
+      // hold the finished logo for a moment, then swing the brushes round into clock hands and keep time
+      const k = easeInOut(clamp01((t - CLOCK_AT) / CLOCK_MORPH));
+      if (k > 0) {
+        const d = new Date();
+        for (const b of brushes) {
+          const to = clockPose(b, d);
+          const rot = to.rot > 180 && k < 1 ? to.rot - 360 : to.rot;   // swing the short way round
+          place(b.g, { x: lerp(b.end[0], to.x, k), y: lerp(b.end[1], to.y, k), rot: rot * k, s: lerp(1, to.s, k) });
+        }
+        lineEls.forEach((el) => { el.style.opacity = String(1 - k); });
+        clockFace.setAttribute("opacity", String(k)); hubDot.setAttribute("opacity", String(k));
+        secDot.setAttribute("transform", `rotate(${((d.getSeconds() + d.getMilliseconds() / 1000) * 6).toFixed(2)} ${C} ${C})`);
+      }
+      if (!onScreen) { playing = false; return; }   // paused off-screen; it replays when seen again
+    }
+    requestAnimationFrame((n) => frame(n, tok));
   }
+  const clockRunning = () => playing && (performance.now() - start) / 1000 > CLOCK_AT;
   function play() {
-    if (playing) return;
+    if (playing && !clockRunning()) return;
     playing = true;
+    token++;
     reset();
     requestAnimationFrame((now) => { start = now; requestAnimationFrame(frame); });
   }
@@ -351,6 +382,7 @@ const FAQS = [
   // replay each time the logo comes back into view (after it has left the screen)
   let away = true;
   new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
     if (e.isIntersecting && away) { away = false; setTimeout(play, 150); }
     if (!e.isIntersecting) away = true;
   }, { threshold: 0.6 }).observe(seal);
