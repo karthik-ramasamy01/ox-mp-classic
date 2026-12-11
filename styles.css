@@ -142,8 +142,8 @@ main, .hdr, .ftr { position: relative; z-index: 1; }
 }
 .hdr.is-scrolled { border-bottom-color: var(--rule); padding-top: 11px; padding-bottom: 11px; }
 .hdr__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.hdr__mark { width: 26px; height: 34px; }
-.menu__mark { width: 54px; height: 70px; margin-bottom: 26px; }
+.hdr__mark { width: 34px; height: 34px; }
+.menu__mark { width: 70px; height: 70px; margin-bottom: 26px; }
 .hdr__brand span { font: 500 13.5px/1 var(--caps); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
 .hdr__nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
 .hdr__nav a { font: 500 11.5px/1 var(--caps); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 6px 0; position: relative; }

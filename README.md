@@ -3,19 +3,19 @@
 A quiet, classic single-page site: `index.html`, `styles.css`, `main.js`. No build step, no libraries.
 The original (colourful, 3D) site lives separately in `../oxford-master-painters`.
 
-## Brand — "Father & Son" seal
+## Brand — "Meeting" seal
 All in `brand/` — pure vector, text converted to outlines, so they print sharply at any size.
-Two upright brushes, tall and short (father and son), standing like Oxford's spires, inside a royal-green
-seal lettered OXFORD MASTER PAINTERS · OXFORD'S BEST.
-- `logo-seal.svg` (on green) / `logo-seal-cream.svg` (for light paper) — the primary logo.
+Two brushes paint the circle between them: the father's (larger brush, bolder stroke) takes the left half,
+the son's (smaller brush, slimmer stroke) the right; their brushes meet at the top. Royal-green seal
+lettered OXFORD MASTER PAINTERS · OXFORD'S BEST. No monogram, no crown, no "Ltd".
+- `logo-seal.svg` (on green) / `logo-seal-cream.svg` (light paper) — the primary logo.
 - `logo-horizontal.svg` / `logo-horizontal-cream.svg` — website header, invoices, signage, van.
-- `logo-mark.svg` — the two brushes on their own. `favicon.svg` — browser icon.
+- `logo-mark.svg` / `logo-mark-cream.svg` — the painted ring on its own. `favicon.svg` — browser icon.
 - `seal-ring.svg` + `seal-emblem.svg` — the seal split in two for the website (the ring turns slowly).
-- `business-card-front.svg` / `business-card-back.svg` — 85 × 55 mm with 3 mm bleed, ready for the printer
-  (ask for the gold to be foiled).
-- `concepts/` — the four directions we considered. `archive-fan/` — the earlier fan logo.
+- `business-card-front.svg` / `business-card-back.svg` — 85 × 55 mm with 3 mm bleed (ask for gold foil).
+- `concepts/`, `concepts-2/` — the directions we considered; `archive-*` — earlier versions.
 
-Colours: Royal green `#16392D` (deep `#0F2A21`) · Antique gold `#C8AD72` · Cream `#F1EADB`.
+Colours: Royal green `#1D4A39` (deep `#163C2E`) · light green `#ECF2EC` · Antique gold `#C8AD72` · Cream `#F1EADB`.
 Fonts: Cinzel (capitals), Cormorant Garamond (headings), EB Garamond (text), Pinyon Script (signature line).
 
 ## Motion (kept deliberately subtle)
