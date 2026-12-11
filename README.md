@@ -3,11 +3,11 @@
 A quiet, classic single-page site: `index.html`, `styles.css`, `main.js`. No build step, no libraries.
 The original (colourful, 3D) site lives separately in `../oxford-master-painters`.
 
-## Brand — green swatch circle, painted strokes, two brushes
+## Brand — "Two Strokes"
 All in `brand/` — pure vector, text converted to outlines, so they print sharply at any size.
-A circle of green paint swatches sits inside two painted gold strokes — the father's bolder one on the left,
-the son's slimmer one on the right — and their two brushes rise from a gold hub in the centre, the father's
-taller. Royal-green seal lettered OXFORD MASTER PAINTERS · OXFORD'S BEST. No monogram, no crown, no "Ltd".
+Inside a ring painted by the father (bolder stroke, left) and the son (slimmer stroke, right), their two brushes
+stand upright — the father's taller — each over the stroke it has just painted, long and short. Royal-green seal
+lettered OXFORD MASTER PAINTERS · OXFORD'S BEST. No monogram, no crown, no "Ltd".
 - `logo-seal.svg` (on green) / `logo-seal-cream.svg` (light paper) — the primary logo.
 - `logo-horizontal.svg` / `logo-horizontal-cream.svg` — website header, invoices, signage, van.
 - `logo-mark.svg` / `logo-mark-cream.svg` — the emblem on its own. `favicon.svg` — browser icon.
@@ -19,13 +19,11 @@ Colours: Royal green `#1D4A39` (deep `#163C2E`) · light green `#ECF2EC` · Anti
 Fonts: Cinzel (capitals), Cormorant Garamond (headings), EB Garamond (text), Pinyon Script (signature line).
 
 ## Motion (kept deliberately subtle)
-- The hero logo paints itself: the father's brush paints the left stroke, the son's follows up the right, then both
-  rise into the hub. It replays whenever the logo comes back into view, when you return to the tab, and on hover.
-- The lettered ring turns slowly one way; the green swatch circle turns slowly the other way.
-- Visitors can spin the green circle: drag it, tap the gold hub, or press Enter/Space on the logo. It keeps
-  momentum, then eases back to its slow drift.
-- A soft light passes over the seal now and then; on computers a faint gold glow follows the mouse.
-All of it switches off for "reduce motion" users.
+- The hero logo paints itself: the father's brush paints the left of the ring, the son's follows up the right, both
+  brushes come to stand in the middle, then the two strokes beneath them are painted in — long, then short.
+  It replays whenever the logo comes back into view and when you return to the tab.
+- The lettered ring turns slowly; a soft light passes over the seal now and then; on computers a faint gold glow
+  follows the mouse. All of it switches off for "reduce motion" users.
 
 ## Enquiries
 `FORM_ENDPOINT` at the top of `main.js` — paste the Formspree address to receive enquiries by email.

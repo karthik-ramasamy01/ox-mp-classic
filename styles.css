@@ -110,15 +110,7 @@ h3 { font: 500 clamp(1.5rem, 2.2vw, 1.85rem)/1.15 var(--display); }
 .seal img, .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .seal__ring { animation: sealTurn 120s linear infinite; }
 /* the swatch circle inside turns the other way, slowly */
-/* the swatch circle is turned by main.js: a slow drift the other way, or by hand */
-.seal__emblem { cursor: grab; }
-.seal.is-dragging .seal__emblem { cursor: grabbing; }
-.seal:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
-.seal-hint {
-  margin: -14px 0 18px; font: 500 10.5px/1 var(--caps); letter-spacing: .3em; text-transform: uppercase;
-  color: var(--gold); opacity: .7; transition: opacity .8s var(--ease);
-}
-.seal.is-spun + .seal-hint { opacity: 0; }
+
 @keyframes sealTurn { to { transform: rotate(360deg); } }
 .seal__glint {
   position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light;

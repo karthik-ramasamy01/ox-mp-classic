@@ -273,17 +273,18 @@ const FAQS = [
 })();
 
 
-/* ── Hero seal: the father's and son's brushes paint the circle, then rise into the hub ──
+/* ── Hero seal: the father's and son's brushes paint the ring, stand in the middle, and the two strokes
+   beneath them are painted in — long, then short ──
    Plays when the page opens, again whenever the logo comes back into view, and on hover. */
 (() => {
   const seal = $(".seal"), svg = $(".seal__emblem");
   if (!svg || reduceMotion) return;          // without motion the finished logo simply shows
-  const C = 300, R = 176, PAINT_SCALE = 0.72;
+  const C = 300, R = 181, PAINT_SCALE = 0.7;
   const brushes = [
     // father: bolder stroke up the left (bottom → top, clockwise); the son starts once his father has
     // moved off, so the two brushes never cross, and paints up the right
-    { g: $(".seal-brush--f", svg), reveal: $(".seal-reveal--f", svg), a0: 188, a1: 352, dir: 1, end: [279, 154], t0: 0.35, paint: 1.8, lift: 0.95 },
-    { g: $(".seal-brush--s", svg), reveal: $(".seal-reveal--s", svg), a0: 172, a1: 8, dir: -1, end: [321, 186], t0: 1.05, paint: 1.6, lift: 0.95 },
+    { g: $(".seal-brush--f", svg), reveal: $(".seal-reveal--f", svg), a0: 188, a1: 352, dir: 1, end: [272, 194], t0: 0.35, paint: 1.8, lift: 0.95 },
+    { g: $(".seal-brush--s", svg), reveal: $(".seal-reveal--s", svg), a0: 172, a1: 8, dir: -1, end: [328, 232], t0: 1.05, paint: 1.6, lift: 0.95 },
   ];
   const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const clamp01 = (t) => Math.min(1, Math.max(0, t));
@@ -300,8 +301,13 @@ const FAQS = [
   }
   const place = (g, p) => g.setAttribute("transform", `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.rot.toFixed(2)}) scale(${p.s.toFixed(3)})`);
 
+  const lines = [
+    { reveal: $(".seal-reveal--l1", svg), t0: 3.75, dur: 0.6 },   // the father's long stroke
+    { reveal: $(".seal-reveal--l2", svg), t0: 4.15, dur: 0.45 },  // then the son's short one
+  ];
   let playing = false, start = 0;
   function reset() {
+    lines.forEach((l) => { l.reveal.style.strokeDasharray = "1"; l.reveal.style.strokeDashoffset = "1"; });
     brushes.forEach((b) => {
       b.reveal.style.strokeDasharray = "1";
       b.reveal.style.strokeDashoffset = "1";
@@ -327,6 +333,11 @@ const FAQS = [
       }
       if (lt < 1) done = false;
     }
+    for (const l of lines) {
+      const k = easeInOut(clamp01((t - l.t0) / l.dur));
+      l.reveal.style.strokeDashoffset = String(1 - k);
+      if (k < 1) done = false;
+    }
     if (done) { playing = false; return; }
     requestAnimationFrame(frame);
   }
@@ -348,60 +359,6 @@ const FAQS = [
     if (document.visibilityState === "visible" && seal.getBoundingClientRect().bottom > 0) play();
   });
   reset();
-})();
-
-/* ── Spin the colour circle: drag it, tap the hub, or press Enter/Space ──
-   It drifts slowly anticlockwise (against the lettering); a spin carries momentum and eases back. */
-(() => {
-  const seal = $(".seal"), svg = $(".seal__emblem"), wheel = svg && $(".seal-wheel", svg);
-  if (!wheel) return;
-  const DRIFT = reduceMotion ? 0 : -4;          // degrees per second when left alone
-  let angle = 0, vel = DRIFT, dragging = false, lastA = 0, lastT = 0, running = false;
-  const centre = () => {
-    const r = svg.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2, scale: r.width / 600 };
-  };
-  const pointerAngle = (e, c) => (Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180) / Math.PI;
-  const apply = () => wheel.setAttribute("transform", `rotate(${angle.toFixed(2)} 300 300)`);
-
-  let prev = performance.now();
-  function tick(now) {
-    const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
-    if (!dragging) {
-      angle += vel * dt;
-      vel += (DRIFT - vel) * Math.min(1, dt * 0.9);       // momentum fades back to the slow drift
-    }
-    apply();
-    if (dragging || Math.abs(vel - DRIFT) > 0.05 || DRIFT !== 0) requestAnimationFrame(tick);
-    else running = false;
-  }
-  const wake = () => { if (!running) { running = true; prev = performance.now(); requestAnimationFrame(tick); } };
-  const spin = (dir = 1) => { vel += dir * 540; wake(); seal.classList.add("is-spun"); };
-
-  svg.style.touchAction = "none";
-  svg.addEventListener("pointerdown", (e) => {
-    const c = centre();
-    const dist = Math.hypot(e.clientX - c.x, e.clientY - c.y) / c.scale;
-    if (dist < 34) { spin(1); return; }                  // tapped the gold hub
-    if (dist > 182) return;                              // outside the circle: leave the page alone
-    dragging = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {}
-    lastA = pointerAngle(e, c); lastT = performance.now(); vel = 0; wake();
-    seal.classList.add("is-dragging", "is-spun");
-  });
-  svg.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const a = pointerAngle(e, centre()), now = performance.now();
-    let d = a - lastA; if (d > 180) d -= 360; if (d < -180) d += 360;
-    angle += d;
-    const dt = Math.max(0.008, (now - lastT) / 1000);
-    vel = vel * 0.6 + (d / dt) * 0.4;                    // smoothed fling speed
-    lastA = a; lastT = now;
-  });
-  const release = () => { if (!dragging) return; dragging = false; vel = Math.max(-900, Math.min(900, vel)); seal.classList.remove("is-dragging"); };
-  svg.addEventListener("pointerup", release);
-  svg.addEventListener("pointercancel", release);
-  seal.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); spin(1); } });
-  wake();
 })();
 
 $("#year").textContent = new Date().getFullYear();
