@@ -110,8 +110,15 @@ h3 { font: 500 clamp(1.5rem, 2.2vw, 1.85rem)/1.15 var(--display); }
 .seal img, .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .seal__ring { animation: sealTurn 120s linear infinite; }
 /* the swatch circle inside turns the other way, slowly */
-.seal-wheel { transform-box: view-box; transform-origin: 300px 300px; animation: sealTurn 90s linear infinite reverse; }
-.seal { cursor: default; }
+/* the swatch circle is turned by main.js: a slow drift the other way, or by hand */
+.seal__emblem { cursor: grab; }
+.seal.is-dragging .seal__emblem { cursor: grabbing; }
+.seal:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
+.seal-hint {
+  margin: -14px 0 18px; font: 500 10.5px/1 var(--caps); letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); opacity: .7; transition: opacity .8s var(--ease);
+}
+.seal.is-spun + .seal-hint { opacity: 0; }
 @keyframes sealTurn { to { transform: rotate(360deg); } }
 .seal__glint {
   position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light;
@@ -168,6 +175,7 @@ main, .hdr, .ftr { position: relative; z-index: 1; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   opacity: 0; transition: opacity .5s var(--ease);
 }
+.menu[hidden] { display: none; }   /* the closed menu must not sit invisibly over the page */
 .menu.is-open { opacity: 1; }
 .menu nav { display: grid; gap: 6px; text-align: center; }
 .menu nav a { font: 400 2.1rem/1.3 var(--display); text-decoration: none; }
@@ -409,7 +417,7 @@ main, .hdr, .ftr { position: relative; z-index: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .seal__ring, .seal__glint, .seal-wheel { animation: none !important; }
+  .seal__ring, .seal__glint { animation: none !important; }
   .js .seal { opacity: 1; transform: none; }
   .glow { display: none; }
   html { scroll-behavior: auto; }

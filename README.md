@@ -22,6 +22,8 @@ Fonts: Cinzel (capitals), Cormorant Garamond (headings), EB Garamond (text), Pin
 - The hero logo paints itself: the father's brush paints the left stroke, the son's follows up the right, then both
   rise into the hub. It replays whenever the logo comes back into view, when you return to the tab, and on hover.
 - The lettered ring turns slowly one way; the green swatch circle turns slowly the other way.
+- Visitors can spin the green circle: drag it, tap the gold hub, or press Enter/Space on the logo. It keeps
+  momentum, then eases back to its slow drift.
 - A soft light passes over the seal now and then; on computers a faint gold glow follows the mouse.
 All of it switches off for "reduce motion" users.
 
