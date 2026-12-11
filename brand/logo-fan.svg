@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" >
+  
+  <path class="blade" d="M134.11 163.55 L12.26 98.76 A156 156 0 0 1 55.68 47.74 L139.12 157.66 A18 18 0 0 0 134.11 163.55Z" fill="#C5B28E" stroke="#A2895E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M34.36 104.45 A133.92 133.92 0 0 1 64.83 68.65" fill="none" stroke="#A2895E" stroke-width="1.35" opacity=".8"/>
+    <path class="blade" d="M139.12 157.66 L55.68 47.74 A156 156 0 0 1 116.50 19.64 L146.13 154.42 A18 18 0 0 0 139.12 157.66Z" fill="#F5F0E6" stroke="#A2895E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M73.36 62.18 A133.92 133.92 0 0 1 116.04 42.46" fill="none" stroke="#A2895E" stroke-width="1.35" opacity=".8"/>
+    <path class="blade" d="M146.13 154.42 L116.50 19.64 A156 156 0 0 1 183.50 19.64 L153.87 154.42 A18 18 0 0 0 146.13 154.42Z" fill="#AEB2A3" stroke="#A2895E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M126.50 40.16 A133.92 133.92 0 0 1 173.50 40.16" fill="none" stroke="#A2895E" stroke-width="1.35" opacity=".8"/>
+    <path class="blade" d="M153.87 154.42 L183.50 19.64 A156 156 0 0 1 244.32 47.74 L160.88 157.66 A18 18 0 0 0 153.87 154.42Z" fill="#6B757B" stroke="#A2895E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M183.96 42.46 A133.92 133.92 0 0 1 226.64 62.18" fill="none" stroke="#A2895E" stroke-width="1.35" opacity=".8"/>
+    <path class="blade" d="M160.88 157.66 L244.32 47.74 A156 156 0 0 1 287.74 98.76 L165.89 163.55 A18 18 0 0 0 160.88 157.66Z" fill="#1F2D42" stroke="#A2895E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M235.17 68.65 A133.92 133.92 0 0 1 265.64 104.45" fill="none" stroke="#A2895E" stroke-width="1.35" opacity=".8"/>
+    <circle cx="150" cy="172" r="17.10" fill="#A2895E"/>
+    <circle cx="150" cy="172" r="5.76" fill="#1F2D42"/>
+</svg>
