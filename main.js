@@ -273,22 +273,23 @@ const FAQS = [
 })();
 
 
-/* ── Hero seal: the two brushes paint the circle once, then stand together in the middle ── */
+/* ── Hero seal: the father's and son's brushes paint the circle, then rise into the hub ──
+   Plays when the page opens, again whenever the logo comes back into view, and on hover. */
 (() => {
-  const svg = $(".seal__emblem");
+  const seal = $(".seal"), svg = $(".seal__emblem");
   if (!svg || reduceMotion) return;          // without motion the finished logo simply shows
-  const C = 300, R = 166, PAINT_SCALE = 0.7;
+  const C = 300, R = 176, PAINT_SCALE = 0.72;
   const brushes = [
-    // father: bolder stroke up the left (bottom → top, clockwise); son follows a beat later up the right
-    { g: $(".seal-brush--f", svg), reveal: $(".seal-reveal--f", svg), a0: 188, a1: 352, dir: 1, end: [274, 204], t0: 0.5, paint: 1.9, lift: 0.95 },
-    { g: $(".seal-brush--s", svg), reveal: $(".seal-reveal--s", svg), a0: 172, a1: 8, dir: -1, end: [328, 244], t0: 0.85, paint: 1.9, lift: 0.95 },
+    // father: bolder stroke up the left (bottom → top, clockwise); the son starts once his father has
+    // moved off, so the two brushes never cross, and paints up the right
+    { g: $(".seal-brush--f", svg), reveal: $(".seal-reveal--f", svg), a0: 188, a1: 352, dir: 1, end: [279, 154], t0: 0.35, paint: 1.8, lift: 0.95 },
+    { g: $(".seal-brush--s", svg), reveal: $(".seal-reveal--s", svg), a0: 172, a1: 8, dir: -1, end: [321, 186], t0: 1.05, paint: 1.6, lift: 0.95 },
   ];
-  const base = $(".seal-base", svg);
   const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const clamp01 = (t) => Math.min(1, Math.max(0, t));
   const lerp = (a, b, t) => a + (b - a) * t;
 
-  // where a brush sits while painting: bristles on the circle, handle trailing behind and leaning inwards
+  // while painting: bristles on the circle, handle trailing behind and leaning inwards
   function paintingPose(b, t) {
     const a = ((b.a0 + (b.a1 - b.a0) * t) * Math.PI) / 180;
     const x = C + R * Math.sin(a), y = C - R * Math.cos(a);
@@ -299,19 +300,22 @@ const FAQS = [
   }
   const place = (g, p) => g.setAttribute("transform", `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.rot.toFixed(2)}) scale(${p.s.toFixed(3)})`);
 
-  // start: strokes unpainted, brushes waiting at the bottom of the circle, base line hidden
-  brushes.forEach((b) => { b.reveal.style.strokeDasharray = "1"; b.reveal.style.strokeDashoffset = "1"; b.g.style.opacity = "0"; place(b.g, paintingPose(b, 0)); });
-  base.style.opacity = "0";
-
-  let start = null;
+  let playing = false, start = 0;
+  function reset() {
+    brushes.forEach((b) => {
+      b.reveal.style.strokeDasharray = "1";
+      b.reveal.style.strokeDashoffset = "1";
+      b.g.style.opacity = "0";
+      place(b.g, paintingPose(b, 0));
+    });
+  }
   function frame(now) {
-    if (start === null) start = now;
     const t = (now - start) / 1000;
     let done = true;
     for (const b of brushes) {
       const pt = clamp01((t - b.t0) / b.paint);
       const lt = clamp01((t - b.t0 - b.paint - 0.12) / b.lift);
-      b.g.style.opacity = String(clamp01((t - b.t0 + 0.25) / 0.35));
+      b.g.style.opacity = String(clamp01((t - b.t0 + 0.25) / 0.3));
       const e = easeInOut(pt);
       b.reveal.style.strokeDashoffset = String(1 - e);
       if (lt <= 0) {
@@ -323,12 +327,28 @@ const FAQS = [
       }
       if (lt < 1) done = false;
     }
-    const last = brushes[1];
-    base.style.opacity = String(clamp01((t - (last.t0 + last.paint + last.lift - 0.1)) / 0.6));
-    if (!done || Number(base.style.opacity) < 1) requestAnimationFrame(frame);
+    if (done) { playing = false; return; }
+    requestAnimationFrame(frame);
   }
-  // begin once the page has faded in
-  setTimeout(() => requestAnimationFrame(frame), 150);
+  function play() {
+    if (playing) return;
+    playing = true;
+    reset();
+    requestAnimationFrame((now) => { start = now; requestAnimationFrame(frame); });
+  }
+
+  // replay each time the logo comes back into view (after it has left the screen)
+  let away = true;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && away) { away = false; setTimeout(play, 150); }
+    if (!e.isIntersecting) away = true;
+  }, { threshold: 0.6 }).observe(seal);
+  // …and when returning to the tab, and on hover
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && seal.getBoundingClientRect().bottom > 0) play();
+  });
+  seal.addEventListener("mouseenter", play);
+  reset();
 })();
 
 $("#year").textContent = new Date().getFullYear();

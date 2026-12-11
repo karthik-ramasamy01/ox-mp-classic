@@ -3,25 +3,27 @@
 A quiet, classic single-page site: `index.html`, `styles.css`, `main.js`. No build step, no libraries.
 The original (colourful, 3D) site lives separately in `../oxford-master-painters`.
 
-## Brand — painted-ring seal with two upright brushes
+## Brand — green swatch circle, painted strokes, two brushes
 All in `brand/` — pure vector, text converted to outlines, so they print sharply at any size.
-Two painted strokes form the circle — the father's bolder stroke on the left, the son's slimmer one on the right —
-and their two brushes stand upright inside it, the father's taller. Royal-green seal
-lettered OXFORD MASTER PAINTERS · OXFORD'S BEST. No monogram, no crown, no "Ltd".
+A circle of green paint swatches sits inside two painted gold strokes — the father's bolder one on the left,
+the son's slimmer one on the right — and their two brushes rise from a gold hub in the centre, the father's
+taller. Royal-green seal lettered OXFORD MASTER PAINTERS · OXFORD'S BEST. No monogram, no crown, no "Ltd".
 - `logo-seal.svg` (on green) / `logo-seal-cream.svg` (light paper) — the primary logo.
 - `logo-horizontal.svg` / `logo-horizontal-cream.svg` — website header, invoices, signage, van.
-- `logo-mark.svg` / `logo-mark-cream.svg` — the painted ring on its own. `favicon.svg` — browser icon.
-- `seal-ring.svg` + `seal-emblem.svg` — the seal split in two for the website (the ring turns slowly).
+- `logo-mark.svg` / `logo-mark-cream.svg` — the emblem on its own. `favicon.svg` — browser icon.
+- `seal-ring.svg` — the lettered ring (the website turns it slowly).
 - `business-card-front.svg` / `business-card-back.svg` — 85 × 55 mm with 3 mm bleed (ask for gold foil).
-- `concepts/`, `concepts-2/` — the directions we considered; `archive-*` — earlier versions.
+- `options*/`, `concepts*/` — the directions we explored; `archive-*` — earlier versions.
 
 Colours: Royal green `#1D4A39` (deep `#163C2E`) · light green `#ECF2EC` · Antique gold `#C8AD72` · Cream `#F1EADB`.
 Fonts: Cinzel (capitals), Cormorant Garamond (headings), EB Garamond (text), Pinyon Script (signature line).
 
 ## Motion (kept deliberately subtle)
-On page load, once: the father's and son's brushes paint the two strokes of the circle, then lift into the
-centre and stand upright (`main.js`, "Hero seal"). The seal's lettered ring turns once every ~2 minutes; a soft light passes over the seal every few seconds;
-on computers a faint gold glow follows the mouse. All of it switches off for "reduce motion" users.
+- The hero logo paints itself: the father's brush paints the left stroke, the son's follows up the right, then both
+  rise into the hub. It replays whenever the logo comes back into view, when you return to the tab, and on hover.
+- The lettered ring turns slowly one way; the green swatch circle turns slowly the other way.
+- A soft light passes over the seal now and then; on computers a faint gold glow follows the mouse.
+All of it switches off for "reduce motion" users.
 
 ## Enquiries
 `FORM_ENDPOINT` at the top of `main.js` — paste the Formspree address to receive enquiries by email.
