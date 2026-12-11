@@ -422,23 +422,23 @@ main, .hdr, .ftr { position: relative; z-index: 1; }
 .tone-light {
   --cream:  #173A2D;
   --ink:    #173A2D;
-  --muted:  rgba(23, 58, 45, .74);
+  --muted:  rgba(23, 58, 45, .8);
   --rule:   rgba(23, 58, 45, .16);
   --rule-l: rgba(23, 58, 45, .2);
-  --gold:   #8C7243;
-  --gold-l: #8C7243;
-  --panel:  #F6F9F5;
+  --gold:   #7A6234;
+  --gold-l: #7A6234;
+  --panel:  #E4E3C6;
   color: var(--ink);
 }
 .tone-solid { background: var(--green) !important; }
-.tone-light { background: #ECF2EC !important; }
-.tone-light.tone-tint { background: #DFE9E0 !important; }
+.tone-light { background: #D9D8B4 !important; }
+.tone-light.tone-tint { background: #CDCBA3 !important; }
 .tone-light h2, .tone-light h3 { color: var(--ink); }
 .tone-light .btn--solid { background: var(--green); border-color: var(--green); color: #F1EADB; }
 .tone-light .btn--solid:hover { background: transparent; color: var(--green); }
 .tone-light .btn--line { border-color: rgba(23, 58, 45, .45); color: var(--ink); }
 .tone-light .btn--line:hover { border-color: var(--green); color: var(--green); }
-.tone-light .steps__n { background: #ECF2EC; }
+.tone-light .steps__n { background: #D9D8B4; }
 .tone-light .form__jobs input:checked + span { background: var(--green); border-color: var(--green); color: #F1EADB; }
 .tone-light .visit__frame { border-color: rgba(140, 114, 67, .4); }
 .tone-light .creds li + li::before, .tone-light .ornament b { background: var(--gold); }
