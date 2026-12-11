@@ -11,8 +11,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NS = "http://www.w3.org/2000/svg";
 
-const GOLD = "#A2895E", GOLD_L = "#C5B28E", NAVY = "#1F2D42", IVORY = "#F5F0E6";
-const BRAND_BLADES = ["#C5B28E", "#F5F0E6", "#AEB2A3", "#6B757B", "#1F2D42"];
+const GOLD = "#C8AD72", NAVY = "#16392D", IVORY = "#F3EDE0";
 
 /* ── The swatch fan ─────────────────────────────────────────────── */
 // Blades are annular sectors around a pivot; each sits in its own group so it can fold shut and open.
@@ -81,11 +80,6 @@ function drawFan(svg, { cx, cy, r0, r1, spread, blades, stroke, sw, hub = true, 
   return groups;
 }
 
-drawFan($('[data-fan="mini"]'), { cx: 60, cy: 74, r0: 7, r1: 64, spread: 124, blades: BRAND_BLADES, stroke: GOLD, sw: 1.8 });
-drawFan($('[data-fan="menu"]'), { cx: 60, cy: 74, r0: 7, r1: 64, spread: 124, blades: ["#C5B28E", "#F5F0E6", "#AEB2A3", "#7D878C", "#3D4C63"], stroke: GOLD_L, sw: 1.8 });
-const heroFan = $('[data-fan="hero"]');
-drawFan(heroFan, { cx: 150, cy: 172, r0: 18, r1: 156, spread: 124, blades: BRAND_BLADES, stroke: GOLD, sw: 2.4 });
-
 const DECK = [
   { name: "Summertown White", hex: "#EEE8DC" },
   { name: "Bodleian Stone",   hex: "#D8CCB4" },
@@ -96,6 +90,7 @@ const DECK = [
   { name: "Isis Mist",        hex: "#B4BDB9" },
   { name: "Cowley Slate",     hex: "#6E777C", dark: true },
   { name: "Radcliffe Ink",    hex: "#27354B", dark: true },
+  { name: "Christ Church Green", hex: "#0F2A21", dark: true },
 ];
 const deck = $('[data-fan="deck"]');
 const deckBlades = drawFan(deck, { cx: 260, cy: 318, r0: 26, r1: 300, spread: 150, blades: DECK, stroke: GOLD, sw: 1.2, labels: true });
@@ -103,16 +98,20 @@ const deckBlades = drawFan(deck, { cx: 260, cy: 318, r0: 26, r1: 300, spread: 15
 /* ── Hero entrance ─────────────────────────────────────────────── */
 const sky = $(".skyline__line");
 if (sky) sky.style.setProperty("--len", Math.ceil(sky.getTotalLength()));
-if (!reduceMotion) {
-  heroFan.setAttribute("data-closed", "");
-  deck.setAttribute("data-closed", "");
+if (!reduceMotion) deck.setAttribute("data-closed", "");
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("is-loaded")));
+
+/* ── A faint gold light that follows the pointer (mouse only) ──── */
+if (matchMedia("(pointer: fine)").matches && !reduceMotion) {
+  const glow = $(".glow");
+  let x = innerWidth / 2, y = innerHeight / 3, gx = x, gy = y;
+  addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; glow.classList.add("is-on"); }, { passive: true });
+  (function follow() {
+    gx += (x - gx) * 0.08; gy += (y - gy) * 0.08;
+    glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+    requestAnimationFrame(follow);
+  })();
 }
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => {
-    document.body.classList.add("is-loaded");
-    setTimeout(() => heroFan.removeAttribute("data-closed"), 250);
-  });
-});
 
 /* ── Header, menu ──────────────────────────────────────────────── */
 const hdr = $(".hdr");
@@ -191,7 +190,6 @@ const FAQS = [
   ["Can you paint outside in winter?", "Exterior paint needs dry weather and mild temperatures to cure properly, so we plan outside work for the right conditions. Indoor painting can be done at any time of year."],
   ["Do you hang wallpaper?", "No — we specialise in paint. We're happy to paint walls after wallpaper has been removed, and to paint lining paper."],
   ["Which areas do you cover?", "Oxford and the surrounding towns and villages across Oxfordshire. If you're not sure whether we cover you, just ask."],
-  ["How does a mural work?", "Tell us your idea and where it's going. We'll sketch it and agree the design with you before any paint goes on the wall."],
   ["How do I know you're reliable?", "We've passed up to 12 Checkatrade vetting checks and are rated 9.8 out of 10 from over 36 verified reviews. You can read every review on our Checkatrade page."],
 ];
 (() => {

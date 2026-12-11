@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=EB+Garamond:wght@400&display=swap" rel="stylesheet">
   <!-- Self-contained: this page can be served at any address, so it doesn't rely on relative files. -->
   <style>
-    :root { --stone: #F5F0E6; --ink: #1F2D42; --ink-soft: #5F6873; --brick: #A2895E; --ochre: #C5B28E; }
+    :root { --stone: #16392D; --ink: #F1EADB; --ink-soft: rgba(241,234,219,.7); --brick: #C8AD72; --ochre: #D6BE88; }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
     body {
@@ -27,9 +27,9 @@
     h1 em { color: var(--ink-soft); }
     p { margin: 0 auto; max-width: 34ch; color: var(--ink-soft); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
-    a.btn { display: inline-flex; padding: 14px 24px; border-radius: 0; border: 1px solid var(--ink); font: 500 12px/1 Cinzel, Georgia, serif; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
-    a.btn--ink { background: var(--ink); color: var(--stone); }
-    a.btn:hover { background: var(--ink); color: var(--stone); }
+    a.btn { display: inline-flex; padding: 14px 24px; border-radius: 0; border: 1px solid rgba(200,173,114,.55); font: 500 12px/1 Cinzel, Georgia, serif; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
+    a.btn--ink { background: var(--brick); border-color: var(--brick); color: #0F2A21; }
+    a.btn:hover { background: transparent; border-color: var(--brick); color: var(--brick); }
     @media (prefers-reduced-motion: reduce) { .drips i { animation: none; } }
   </style>
 </head>
