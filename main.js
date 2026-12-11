@@ -144,7 +144,6 @@ addEventListener("scroll", () => hdr.classList.toggle("is-scrolled", scrollY > 3
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       e.target.classList.add("is-in");
-      if (e.target.contains(deck)) setTimeout(() => deck.removeAttribute("data-closed"), 300);
       io.unobserve(e.target);
     });
   }, { rootMargin: "0px 0px -10% 0px" });
@@ -152,6 +151,13 @@ addEventListener("scroll", () => hdr.classList.toggle("is-scrolled", scrollY > 3
 })();
 
 /* ── Colour fan deck ───────────────────────────────────────────── */
+// The fan folds shut when it leaves the screen and opens again every time it scrolls back into view.
+if (!reduceMotion && "IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) setTimeout(() => deck.removeAttribute("data-closed"), 250);
+    else { deck.setAttribute("data-closed", ""); deckBlades.forEach((b) => b.classList.remove("is-active")); }
+  }, { threshold: 0.3 }).observe(deck);
+}
 (() => {
   const chip = $(".colours__chip"), name = $(".colours__name");
   const pick = (g) => {

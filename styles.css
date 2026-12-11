@@ -283,8 +283,10 @@ main, .hdr, .ftr { position: relative; z-index: 1; }
 .colours__chip { width: 30px; height: 38px; background: var(--stone); box-shadow: 0 0 0 4px var(--green-s), 0 0 0 5px var(--rule); transition: background .5s var(--ease); }
 .fan--deck { width: 100%; height: auto; overflow: visible; }
 .fan--deck .blade { cursor: pointer; }
-.fan--deck .blade > * { transition: transform .6s var(--ease); }
-.fan--deck .blade:hover > *, .fan--deck .blade:focus > *, .fan--deck .blade.is-active > * { transform: translate(var(--dx), var(--dy)); }
+/* the whole swatch (colour, line and its name) slides outwards together on hover */
+.fan--deck:not([data-closed]) .blade:hover, .fan--deck:not([data-closed]) .blade:focus, .fan--deck:not([data-closed]) .blade.is-active {
+  transform: translate(var(--dx), var(--dy)); transition-duration: .5s; transition-delay: 0s !important;
+}
 .fan--deck .blade:focus { outline: none; }
 .fan--deck .blade-label { font: 500 9px/1 var(--caps); letter-spacing: .16em; opacity: .75; pointer-events: none; }
 
