@@ -19,7 +19,8 @@ Colours: Royal green `#1D4A39` (deep `#163C2E`) · light green `#ECF2EC` · Anti
 Fonts: Cinzel (capitals), Cormorant Garamond (headings), EB Garamond (text), Pinyon Script (signature line).
 
 ## Motion (kept deliberately subtle)
-The seal's lettered ring turns once every ~2 minutes; a soft light passes over the seal every few seconds;
+On page load, once: the father's and son's brushes paint the two strokes of the circle, then lift into the
+centre and stand upright (`main.js`, "Hero seal"). The seal's lettered ring turns once every ~2 minutes; a soft light passes over the seal every few seconds;
 on computers a faint gold glow follows the mouse. All of it switches off for "reduce motion" users.
 
 ## Enquiries

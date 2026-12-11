@@ -107,7 +107,7 @@ h3 { font: 500 clamp(1.5rem, 2.2vw, 1.85rem)/1.15 var(--display); }
 
 /* ── Hero seal: the lettered ring turns very slowly; a soft light passes over it now and then ── */
 .seal { position: relative; width: clamp(170px, 17vw, 236px); aspect-ratio: 1; margin: 0 auto 26px; border-radius: 50%; overflow: hidden; }
-.seal img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.seal img, .seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .seal__ring { animation: sealTurn 140s linear infinite; }
 @keyframes sealTurn { to { transform: rotate(360deg); } }
 .seal__glint {

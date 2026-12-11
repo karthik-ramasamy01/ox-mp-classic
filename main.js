@@ -272,4 +272,63 @@ const FAQS = [
   });
 })();
 
+
+/* ── Hero seal: the two brushes paint the circle once, then stand together in the middle ── */
+(() => {
+  const svg = $(".seal__emblem");
+  if (!svg || reduceMotion) return;          // without motion the finished logo simply shows
+  const C = 300, R = 166, PAINT_SCALE = 0.7;
+  const brushes = [
+    // father: bolder stroke up the left (bottom → top, clockwise); son follows a beat later up the right
+    { g: $(".seal-brush--f", svg), reveal: $(".seal-reveal--f", svg), a0: 188, a1: 352, dir: 1, end: [274, 204], t0: 0.5, paint: 1.9, lift: 0.95 },
+    { g: $(".seal-brush--s", svg), reveal: $(".seal-reveal--s", svg), a0: 172, a1: 8, dir: -1, end: [328, 244], t0: 0.85, paint: 1.9, lift: 0.95 },
+  ];
+  const base = $(".seal-base", svg);
+  const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const clamp01 = (t) => Math.min(1, Math.max(0, t));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // where a brush sits while painting: bristles on the circle, handle trailing behind and leaning inwards
+  function paintingPose(b, t) {
+    const a = ((b.a0 + (b.a1 - b.a0) * t) * Math.PI) / 180;
+    const x = C + R * Math.sin(a), y = C - R * Math.cos(a);
+    const tx = Math.cos(a) * b.dir, ty = Math.sin(a) * b.dir;
+    let hx = -tx + 0.55 * (C - x) / R, hy = -ty + 0.55 * (C - y) / R;
+    const m = Math.hypot(hx, hy); hx /= m; hy /= m;
+    return { x, y, rot: (Math.atan2(-hx, hy) * 180) / Math.PI, s: PAINT_SCALE };
+  }
+  const place = (g, p) => g.setAttribute("transform", `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${p.rot.toFixed(2)}) scale(${p.s.toFixed(3)})`);
+
+  // start: strokes unpainted, brushes waiting at the bottom of the circle, base line hidden
+  brushes.forEach((b) => { b.reveal.style.strokeDasharray = "1"; b.reveal.style.strokeDashoffset = "1"; b.g.style.opacity = "0"; place(b.g, paintingPose(b, 0)); });
+  base.style.opacity = "0";
+
+  let start = null;
+  function frame(now) {
+    if (start === null) start = now;
+    const t = (now - start) / 1000;
+    let done = true;
+    for (const b of brushes) {
+      const pt = clamp01((t - b.t0) / b.paint);
+      const lt = clamp01((t - b.t0 - b.paint - 0.12) / b.lift);
+      b.g.style.opacity = String(clamp01((t - b.t0 + 0.25) / 0.35));
+      const e = easeInOut(pt);
+      b.reveal.style.strokeDashoffset = String(1 - e);
+      if (lt <= 0) {
+        place(b.g, paintingPose(b, e));
+      } else {
+        const from = paintingPose(b, 1), k = easeInOut(lt);
+        let dr = (0 - from.rot) % 360; if (dr > 180) dr -= 360; if (dr < -180) dr += 360;
+        place(b.g, { x: lerp(from.x, b.end[0], k), y: lerp(from.y, b.end[1], k), rot: from.rot + dr * k, s: lerp(PAINT_SCALE, 1, k) });
+      }
+      if (lt < 1) done = false;
+    }
+    const last = brushes[1];
+    base.style.opacity = String(clamp01((t - (last.t0 + last.paint + last.lift - 0.1)) / 0.6));
+    if (!done || Number(base.style.opacity) < 1) requestAnimationFrame(frame);
+  }
+  // begin once the page has faded in
+  setTimeout(() => requestAnimationFrame(frame), 150);
+})();
+
 $("#year").textContent = new Date().getFullYear();
