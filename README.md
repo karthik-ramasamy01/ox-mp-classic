@@ -3,10 +3,10 @@
 A quiet, classic single-page site: `index.html`, `styles.css`, `main.js`. No build step, no libraries.
 The original (colourful, 3D) site lives separately in `../oxford-master-painters`.
 
-## Brand — "Meeting" seal
+## Brand — painted-ring seal with two upright brushes
 All in `brand/` — pure vector, text converted to outlines, so they print sharply at any size.
-Two brushes paint the circle between them: the father's (larger brush, bolder stroke) takes the left half,
-the son's (smaller brush, slimmer stroke) the right; their brushes meet at the top. Royal-green seal
+Two painted strokes form the circle — the father's bolder stroke on the left, the son's slimmer one on the right —
+and their two brushes stand upright inside it, the father's taller. Royal-green seal
 lettered OXFORD MASTER PAINTERS · OXFORD'S BEST. No monogram, no crown, no "Ltd".
 - `logo-seal.svg` (on green) / `logo-seal-cream.svg` (light paper) — the primary logo.
 - `logo-horizontal.svg` / `logo-horizontal-cream.svg` — website header, invoices, signage, van.
