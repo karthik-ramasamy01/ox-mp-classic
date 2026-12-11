@@ -32,6 +32,11 @@ Fonts: Cinzel (capitals), Cormorant Garamond (headings), EB Garamond (text), Pin
 `FORM_ENDPOINT` at the top of `main.js` — paste the Formspree address to receive enquiries by email.
 Until then "Send enquiry" opens the visitor's email app; "Send on WhatsApp" always works.
 
+## Publishing an update
+Browsers may keep the old files for ~10 minutes. `index.html` and `privacy.html` load `styles.css?v=…` and
+`main.js?v=…` — change that number (e.g. to today's date and time) whenever you change those files, so
+visitors get the new version straight away.
+
 ## Before going live
 Confirm with Shaban: father-and-son wording, review figures (9.8 / 36+), the FAQ answers (section in `main.js`) — no murals and no wallpapering,
 and the privacy notice retention periods.
